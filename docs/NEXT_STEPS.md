@@ -50,10 +50,9 @@ Still to do:
 
 Re-read the official pages first, because the rules change.
 
-- **Apple Developer Program: submitted (27 November 2026), Enrollment ID C94242A9X6.** Company / Organization; work email info@faberongroups.com; phone +234 7030288378; D-U-N-S 321508614. Apple first verifies your authority to sign (it may phone you), then emails instructions to accept the Program License Agreement and pay the 99 USD yearly fee.
-- **Google Play Console (organisation):** https://support.google.com/googleplay/android-developer/answer/13628312
-  Website: https://faberongroups.com · Organisation phone: +234 703 028 8378.
-  Note: Google shows your legal name, D-U-N-S number, address, developer email and developer phone publicly.
+- **Apple Developer Program: accepted; agreement signed and US$99 paid (30 November 2026), Enrollment ID C94242A9X6.** Waiting for Apple to activate the membership (up to 48 hours). Then note the Team ID and set up the Paid Apps agreement, tax and banking in App Store Connect. Apple emails go to the Apple Account's Gmail, not info@.
+- **Google Play Console: organisation account created (30 November 2026), "Faberon Group Technologies Limited", account ID 4666222165226650947, owned by the Google Account info@faberongroups.com.** The 25 USD fee is paid, the website is verified and the account is declared a trader. Identity and organisation verification is under review; phone verification follows. Your earlier personal account "Hubert.dev" (on your Gmail) is separate; apps can be moved across with Google's app transfer.
+  Note: Google shows your legal name, D-U-N-S number, address, developer email and developer phone publicly. For each app, confirm trader status under App content and use https://faberongroups.com/terms as the Terms of Service URL.
 
 Fill in the consistency sheet in DEVELOPER_ACCOUNT_READINESS.md (section 3) before you start. Every form must match the CAC certificate exactly.
 
@@ -70,5 +69,6 @@ Ask Claude to add the app to `config/apps.ts`. The support page, deletion page, 
 - Have a lawyer review the Privacy Policy and Terms.
 - Decide how long server logs are kept, and add it to the Privacy Policy.
 - Decide whether the home page highlights ("3" years, "20" projects) should say they are the founder's own track record.
-- Optional: a Cal.com booking link (`NEXT_PUBLIC_BOOKING_URL`), Google Search Console (`GOOGLE_SITE_VERIFICATION`), Plausible analytics.
+- Google Search Console: done (1 December 2026) under info@faberongroups.com. Two verified properties: https://faberongroups.com/ (HTML tag, from `GOOGLE_SITE_VERIFICATION` in Vercel) and the Domain property faberongroups.com (TXT record at Namecheap). Keep both the env var and the TXT record. Sitemap submitted to both (19 pages).
+- Optional: a Cal.com booking link (`NEXT_PUBLIC_BOOKING_URL`), Plausible analytics.
 - The AI chat assistant (Phase 2 in UPGRADE_PLAN.md) needs an Anthropic API key when you want it.
