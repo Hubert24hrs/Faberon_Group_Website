@@ -1,6 +1,8 @@
 # What to do next
 
-Status on 20 November 2026: the website is live at **https://faberongroups.com** (the old i-dokoai.vercel.app address and www.faberongroups.com forward to it), and **info@faberongroups.com** works in Zoho Mail. Everything is on GitHub (`Hubert24hrs/Faberon_Group_Website`, branch `main`).
+Status on 20 November 2026: the website is live at **https://faberongroups.com** (the old i-dokoai.vercel.app address and www.faberongroups.com forward to it), and **info@faberongroups.com** works in Zoho Mail. Everything is on GitHub (`faberongroups/Faberon_Group_Website`, branch `main`).
+
+**GitHub organisation (1 December 2026):** https://github.com/faberongroups, owned by Faberon Group Technologies Limited, with two owners (the Faberongroup and Hubert24hrs accounts). The domain faberongroups.com is verified on GitHub (Namecheap TXT record `_gh-faberongroups-o`; keep it). The website repository moved there from Hubert24hrs; the old URL redirects. Vercel's GitHub app is installed on the organisation for this one repository, and the Vercel project is connected to it.
 
 What's left mainly waits on the **CAC documents**. Do the steps below in order. The detailed version of every step is in [DEVELOPER_ACCOUNT_READINESS.md](./DEVELOPER_ACCOUNT_READINESS.md).
 
