@@ -6,7 +6,7 @@ import { company } from "@/config/company";
 
 export const metadata: Metadata = {
   title: "Our apps",
-  description: `Apps published by ${company.storeDeveloperName}.`,
+  description: `Apps from ${company.storeDeveloperName}.`,
   alternates: { canonical: "/apps" },
 };
 
@@ -19,7 +19,7 @@ export default function AppsPage() {
       <PageHeader
         eyebrow="Apps"
         title="Our apps"
-        lead={`Apps published by ${company.storeDeveloperName}.`}
+        lead={`Apps from ${company.storeDeveloperName}.`}
       />
       <div className="site-container py-section">
         <ul className="grid gap-4 md:grid-cols-2">

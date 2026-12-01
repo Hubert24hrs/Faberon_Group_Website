@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Legal" title="Privacy Policy" lead="Last updated 17 November 2026." />
+      <PageHeader eyebrow="Legal" title="Privacy Policy" lead="Last updated 1 December 2026." />
       <div className="site-container py-16">
         <article className="prose-legal max-w-prose">
           <h2>Who we are</h2>

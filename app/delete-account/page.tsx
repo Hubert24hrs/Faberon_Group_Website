@@ -65,8 +65,8 @@ export default function DeleteAccountPage() {
         title="Delete your account or data"
         lead={
           appNames.length > 0
-            ? `For ${appNames.join(", ")}, published by ${company.storeDeveloperName}.`
-            : `For apps published by ${company.storeDeveloperName}.`
+            ? `For ${appNames.join(", ")}, from ${company.storeDeveloperName}.`
+            : `For apps from ${company.storeDeveloperName}.`
         }
         breadcrumbs={[
           { name: "Home", href: "/" },
