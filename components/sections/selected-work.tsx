@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { caseStudies } from "@/content/case-studies";
+import { caseStudies, featuredCaseStudy } from "@/content/case-studies";
 
 export function SelectedWork() {
+  // The featured project has its own section on the home page.
+  const others = caseStudies.filter((study) => study !== featuredCaseStudy);
+  if (others.length === 0) return null;
   return (
     <section className="border-t border-line py-section">
       <div className="site-container">
@@ -11,7 +14,7 @@ export function SelectedWork() {
           <SectionHeader eyebrow="Selected work" title="Projects in production" />
         </Reveal>
         <ul className="mt-12 grid gap-4 md:grid-cols-2">
-          {caseStudies.slice(0, 4).map((study) => (
+          {others.slice(0, 4).map((study) => (
             <li key={study.slug}>
               <Link
                 href={`/work/${study.slug}`}
