@@ -30,6 +30,14 @@ export interface WarpCard {
   accent?: string;
   /** Labels for the detail: slider ends, or the crosshair pill and its two badges. */
   labels?: string[];
+  /** Same-origin photo drawn full bleed behind the copy. Leave `value` empty to show it clean. */
+  image?: string;
+  /** Point of the photo kept in view, 0 to 1 on each axis. Defaults to the centre. */
+  imageFocus?: [number, number];
+  /** Same-origin 9:16 app screenshot drawn in a phone frame in the middle of the card. */
+  screen?: string;
+  /** Same-origin square app icon drawn at the top right. */
+  icon?: string;
 }
 
 export interface WarpCarouselProps {
@@ -379,6 +387,109 @@ function sizeForCap(
   return (cap / asc) * 100;
 }
 
+/* Card images: loaded once per page, painted only once they have decoded. */
+
+const imageCache = new Map<string, HTMLImageElement>();
+
+/** Starts loading `src` if needed and calls `onLoad` when it is ready to paint. */
+function loadCardImage(src: string, onLoad: () => void) {
+  let img = imageCache.get(src);
+  if (!img) {
+    img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    imageCache.set(src, img);
+  }
+  if (img.complete && img.naturalWidth > 0) return () => {};
+  const done = () => onLoad();
+  img.addEventListener("load", done, { once: true });
+  return () => img.removeEventListener("load", done);
+}
+
+function readyImage(src: string | undefined) {
+  if (!src) return null;
+  const img = imageCache.get(src);
+  return img && img.complete && img.naturalWidth > 0 ? img : null;
+}
+
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/** Full-bleed photo with dark scrims at the top and bottom so the copy stays legible. */
+function paintPhoto(ctx: CanvasRenderingContext2D, img: HTMLImageElement, focus: [number, number]) {
+  const s = Math.max(CW / img.naturalWidth, CH / img.naturalHeight);
+  const dw = img.naturalWidth * s;
+  const dh = img.naturalHeight * s;
+  const dx = Math.min(0, Math.max(CW - dw, CW / 2 - focus[0] * dw));
+  const dy = Math.min(0, Math.max(CH - dh, CH / 2 - focus[1] * dh));
+  ctx.drawImage(img, dx, dy, dw, dh);
+  const top = ctx.createLinearGradient(0, 0, 0, 90);
+  top.addColorStop(0, "rgba(0, 0, 0, 0.62)");
+  top.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, CW, 90);
+  const bottom = ctx.createLinearGradient(0, CH - 90, 0, CH);
+  bottom.addColorStop(0, "rgba(0, 0, 0, 0)");
+  bottom.addColorStop(1, "rgba(0, 0, 0, 0.7)");
+  ctx.fillStyle = bottom;
+  ctx.fillRect(0, CH - 90, CW, 90);
+}
+
+/** A 9:16 screenshot in a simple phone frame, centred between the title and the footer. */
+function paintPhone(ctx: CanvasRenderingContext2D, img: HTMLImageElement, k: number) {
+  const top = 64;
+  const h = 212;
+  const bezel = 4;
+  const w = Math.round(((h - bezel * 2) * 9) / 16) + bezel * 2;
+  const x = (CW - w) / 2;
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+  ctx.shadowBlur = 18 * k;
+  ctx.shadowOffsetY = 6 * k;
+  ctx.fillStyle = "#0b0c10";
+  roundRect(ctx, x, top, w, h, 17);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  roundRect(ctx, x + bezel, top + bezel, w - bezel * 2, h - bezel * 2, 13);
+  ctx.clip();
+  ctx.drawImage(img, x + bezel, top + bezel, w - bezel * 2, h - bezel * 2);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.18)";
+  ctx.lineWidth = 1;
+  roundRect(ctx, x + 0.5, top + 0.5, w - 1, h - 1, 17);
+  ctx.stroke();
+}
+
+function paintIcon(ctx: CanvasRenderingContext2D, img: HTMLImageElement) {
+  const size = 30;
+  const x = CW - 17 - size;
+  const y = 18;
+  ctx.save();
+  roundRect(ctx, x, y, size, size, 7);
+  ctx.clip();
+  ctx.drawImage(img, x, y, size, size);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+  ctx.lineWidth = 1;
+  roundRect(ctx, x + 0.5, y + 0.5, size - 1, size - 1, 7);
+  ctx.stroke();
+}
+
 function paintCard(cv: HTMLCanvasElement, card: WarpCard, family: string) {
   const w = cv.width;
   const h = cv.height;
@@ -389,6 +500,13 @@ function paintCard(cv: HTMLCanvasElement, card: WarpCard, family: string) {
   ctx.clearRect(0, 0, w, h);
   paintMesh(ctx, w, h, card.mesh);
   ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.imageSmoothingQuality = "high";
+  const photo = readyImage(card.image);
+  if (photo) paintPhoto(ctx, photo, card.imageFocus ?? [0.5, 0.5]);
+  const screen = readyImage(card.screen);
+  if (screen) paintPhone(ctx, screen, k);
+  const icon = readyImage(card.icon);
+  if (icon) paintIcon(ctx, icon);
   ctx.textBaseline = "alphabetic";
   const white: Rgb = [255, 255, 255];
   const accent = parseColor(card.accent || "#ffffff");
@@ -1347,6 +1465,11 @@ export function WarpCarousel({
       draw(performance.now() / 1000);
     };
     fonts.addEventListener("loadingdone", repaint);
+    // cards paint without their images first, then again as each image arrives
+    const imageSources = new Set<string>();
+    for (const c of list)
+      for (const src of [c.image, c.screen, c.icon]) if (src) imageSources.add(src);
+    const stopImages = Array.from(imageSources, (src) => loadCardImage(src, repaint));
 
     draw(t0);
     kick();
@@ -1359,6 +1482,7 @@ export function WarpCarousel({
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
       fonts.removeEventListener("loadingdone", repaint);
+      stopImages.forEach((stop) => stop());
       if (gls) {
         gls.gl.deleteTexture(gls.tex);
         gls.gl.deleteProgram(gls.prog);
