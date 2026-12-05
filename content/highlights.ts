@@ -1,8 +1,19 @@
 import type { WarpCard } from "@/components/ui/warp-carousel";
 
 // Hero highlight cards. Figures are only those already stated on the site.
-// TODO: replace or extend with project cards once the owner supplies past work.
 export const highlightCards: WarpCard[] = [
+  {
+    // Latest launch. The figure is the app's own category count (see content/case-studies.ts).
+    title: "Latest launch\nSuskii Errands",
+    value: "20",
+    unit: "+",
+    footer: "Service categories, live on Play",
+    detail: "wave",
+    numeral: ["#fff4ec", "#ffb27a"],
+    accent: "#ffb27a",
+    glow: "#e2401c",
+    mesh: ["#1a0503", "#3d0a05", "#8f1a0c", "#c6300f", "#e2541c", "#8f1a0c", "#3d0a05", "#120302"],
+  },
   {
     title: "Years building\nproduction systems",
     value: "3",

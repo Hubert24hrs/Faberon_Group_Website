@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { AgentConsole } from "./agent-console";
+import { LatestLaunchStrip } from "./latest-launch-strip";
 
 // WebGL code loads after the page has painted, so it never delays the headline.
 const HighlightsCarousel = dynamic(
@@ -69,6 +70,7 @@ export function HeroShowcase() {
         {active === "highlights" ? (
           <div className="overflow-hidden rounded-lg border border-line-strong">
             <HighlightsCarousel />
+            <LatestLaunchStrip />
           </div>
         ) : (
           <AgentConsole />

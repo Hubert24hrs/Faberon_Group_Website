@@ -2,6 +2,7 @@ import { AgentsSpotlight } from "@/components/sections/agents-spotlight";
 import { AudiencesSection } from "@/components/sections/audiences-section";
 import { CredibilityStrip } from "@/components/sections/credibility-strip";
 import { FaqSection } from "@/components/sections/faq-section";
+import { FeaturedProject } from "@/components/sections/featured-project";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Hero } from "@/components/sections/hero";
 import { PrinciplesSection } from "@/components/sections/principles-section";
@@ -20,6 +21,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CredibilityStrip />
+      {features.work ? <FeaturedProject /> : null}
       <ServicesBento />
       <AgentsSpotlight />
       <AudiencesSection />

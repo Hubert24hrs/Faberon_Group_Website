@@ -65,7 +65,7 @@ export function telHref(phone: string) {
 // Switch these on when real content exists. While off, the routes return 404
 // and stay out of the navigation and sitemap.
 export const features = {
-  work: false,
+  work: true,
   insights: false,
   newsletter: false,
 };
