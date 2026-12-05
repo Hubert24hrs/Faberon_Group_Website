@@ -6,15 +6,22 @@ The app's source code is in `Suskii_Errands_Mobile` (store copy in `apps/mobile/
 
 ## 1. Move the app on Google Play
 
-Do this only after the company account (ID 4666222165226650947) has finished verification. Google's identity and organisation review is in progress.
+Do this only after the company account (ID 4666222165226650947) has finished verification. It finished on 1 December 2026 (identity and both phone numbers verified), so the transfer can go ahead.
 
-1. Sign in to Play Console with the account that owns **Hubert.dev** (your Gmail).
-2. Open **Settings → Developer account → App transfers** (or Google's "Transfer apps" form) and request a transfer of `com.suskiierrands.app` to account **4666222165226650947**.
-3. Google asks for the target account's registration transaction ID. It is in the 25 USD receipt email sent to info@faberongroups.com (Google Payments).
-4. Accept the transfer in the **Faberon Group** Play Console when it arrives.
-5. After the transfer:
+**Status (4 December 2026): transfer complete.** Requested from Hubert.dev and accepted on the Faberon Group account on 2 December. Google finished it on 4 December: the app is in production in the Faberon Group Play Console, and the public listing names **Faberon Group Technologies Limited** as the developer. The post-transfer steps in point 6 below are still to do.
+
+How it was done, for future transfers:
+
+1. Sign in to Play Console with the account that owns **Hubert.dev** (your Gmail), open **Manage account → App transfer → Transfer apps**, and enter account **4666222165226650947**.
+2. Google asks for the target account's registration transaction ID. It is in the 25 USD receipt ("Google: Thank you", 30 November 2026) in the info@faberongroups.com mailbox, and in that account's Google Payments activity. Enter it **with** its `PDS.` prefix: Google's help says to drop the prefix, but the form rejected the ID without it.
+3. Reason: business reorganisation. Business relationship: none of the above (Hubert.dev belongs to a person, the target to the company).
+4. Google refuses the transfer until the app's **app-level trader status** is declared (App content). It was confirmed as a trader app and sent for review on 2 December 2026.
+5. Accept the transfer in the **Faberon Group** Play Console (Manage account → App transfer → Review request).
+6. After the transfer:
    - The package name, installs, ratings and reviews move with the app. The listing then shows **Faberon Group Technologies Limited** as the developer.
-   - Re-check **App content**: privacy policy URL, data safety, account deletion URL and **trader status** (declare it as a trader app).
+   - Re-check **App content**: privacy policy URL, data safety, account deletion URL and **trader status**, and add https://faberongroups.com/terms as the app's Terms of Service link.
+   - Finish the pending **location permissions** declaration (ACCESS_FINE_LOCATION, deadline 28 January 2027).
+   - Recreate any closed-testing groups; they don't move with the app.
    - Re-link any Google Cloud, Firebase or merchant settings the app uses, if any.
 
 ## 2. Payments (why the company account matters)
