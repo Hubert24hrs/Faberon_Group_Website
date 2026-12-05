@@ -1,18 +1,29 @@
 import type { WarpCard } from "@/components/ui/warp-carousel";
 
+const suskii = "/work/suskii-errands";
+const suskiiMesh = [
+  "#1a0503",
+  "#3d0a05",
+  "#8f1a0c",
+  "#c6300f",
+  "#e2541c",
+  "#8f1a0c",
+  "#3d0a05",
+  "#120302",
+];
+
 // Hero highlight cards. Figures are only those already stated on the site.
+// Keep the count odd: autoplay turns two cards at a time, so an even count would skip half of them.
 export const highlightCards: WarpCard[] = [
   {
-    // Latest launch. The figure is the app's own category count (see content/case-studies.ts).
+    // Latest launch, shown as the app itself.
     title: "Latest launch\nSuskii Errands",
-    value: "20",
-    unit: "+",
-    footer: "Service categories, live on Play",
-    detail: "wave",
-    numeral: ["#fff4ec", "#ffb27a"],
-    accent: "#ffb27a",
+    value: "",
+    footer: "Live now on Google Play",
+    screen: `${suskii}/light-1-home.webp`,
+    icon: `${suskii}/icon.webp`,
     glow: "#e2401c",
-    mesh: ["#1a0503", "#3d0a05", "#8f1a0c", "#c6300f", "#e2541c", "#8f1a0c", "#3d0a05", "#120302"],
+    mesh: suskiiMesh,
   },
   {
     title: "Years building\nproduction systems",
@@ -37,6 +48,29 @@ export const highlightCards: WarpCard[] = [
       "#0a2038",
       "#050b14",
     ],
+  },
+  {
+    // The same launch, as the errand it delivers.
+    title: "Suskii Errands\nErrands, one tap away",
+    value: "",
+    footer: "Built and launched by Faberon",
+    image: `${suskii}/hero.webp`,
+    imageFocus: [0.7, 0.45],
+    icon: `${suskii}/icon.webp`,
+    glow: "#e2401c",
+    mesh: suskiiMesh,
+  },
+  {
+    // The launch in numbers: the app's own category count (see content/case-studies.ts).
+    title: "Suskii Errands\nby the numbers",
+    value: "20",
+    unit: "+",
+    footer: "Service categories, live on Play",
+    detail: "wave",
+    numeral: ["#fff4ec", "#ffb27a"],
+    accent: "#ffb27a",
+    glow: "#e2401c",
+    mesh: suskiiMesh,
   },
   {
     title: "Projects\ndelivered",
